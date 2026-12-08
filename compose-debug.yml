@@ -33,7 +33,7 @@ services:
     restart: unless-stopped
 
   loki:
-    image: grafana/loki:${LOKI_VERSION:-3.7.10}
+    image: grafana/loki:${LOKI_VERSION:-3.7.11}
     user: ":"
     command: -config.file=/etc/loki/loki.yml
     volumes:

@@ -25,7 +25,7 @@ services:
 
   grafana:
     profiles: [monitoring-visualization]
-    image: grafana/grafana:${GRAFANA_VERSION:-13.3.1}
+    image: grafana/grafana:${GRAFANA_VERSION:-13.3.3}
     ports:
       - ${MONITORING_IP_GRAFANA:-127.0.0.1}:${MONITORING_PORT_GRAFANA:-3000}:3000
     networks: [monitoring]
@@ -41,7 +41,7 @@ services:
 
   loki:
     profiles: [monitoring-log-aggregator]
-    image: grafana/loki:${LOKI_VERSION:-3.7.10}
+    image: grafana/loki:${LOKI_VERSION:-3.7.11}
     user: ":"
     networks: [dvnode, monitoring]
     command: -config.file=/etc/loki/loki.yml
