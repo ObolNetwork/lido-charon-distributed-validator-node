@@ -9,8 +9,8 @@ then
   fi
 fi
 
-# Compose mounts the token as a secret file; the variable still works if an override file sets it.
-TOKEN_FILE="/run/secrets/prom_remote_write_token"
+# Compose mounts the token in a file; the variable still works if an override file sets it.
+TOKEN_FILE="/run/prom_remote_write_token"
 if [ -z "$PROM_REMOTE_WRITE_TOKEN" ] && [ -r "$TOKEN_FILE" ]; then
   PROM_REMOTE_WRITE_TOKEN="$(cat "$TOKEN_FILE")"
 fi
