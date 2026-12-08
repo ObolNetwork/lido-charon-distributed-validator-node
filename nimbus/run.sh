@@ -67,7 +67,7 @@ fi
 # Nimbus takes a single builder: pass the first of charon's builders, whose request auth it
 # signs inline with each gloas block request for charon to aggregate.
 BUILDER_ARGS=()
-if [[ -f "${PROPOSER_CONFIG_FILE}" ]] && jq -e '.default_config.builder.builders[0]' "${PROPOSER_CONFIG_FILE}" >/dev/null; then
+if [[ "${BUILDER_API_ENABLED}" == "true" && -f "${PROPOSER_CONFIG_FILE}" ]] && jq -e '.default_config.builder.builders[0]' "${PROPOSER_CONFIG_FILE}" >/dev/null; then
   builder() { jq -r ".default_config.builder as \$d | \$d.builders[0].$1 // \$d.$1" "${PROPOSER_CONFIG_FILE}"; }
   BUILDER_ARGS=(
     --payload-builder-url="$(builder url)"
@@ -84,6 +84,6 @@ exec /home/user/nimbus_validator_client \
   --doppelganger-detection=false \
   --metrics \
   --metrics-address=0.0.0.0 \
-  --payload-builder=true \
+  --payload-builder="${BUILDER_API_ENABLED}" \
   "${BUILDER_ARGS[@]}" \
   --distributed
