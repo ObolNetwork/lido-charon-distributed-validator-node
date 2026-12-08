@@ -12,7 +12,7 @@ services:
 
   cl-grandine:
     profiles: [cl-grandine]
-    image: sifrai/grandine:${CL_GRANDINE_VERSION:-${GRANDINE_VERSION:-3.0.0-rc.4}}
+    image: sifrai/grandine:${CL_GRANDINE_VERSION:-${GRANDINE_VERSION:-3.0.0-rc.5}}
     depends_on:
       jwt-init:
         condition: service_completed_successfully
@@ -49,7 +49,7 @@ services:
 
   cl-lighthouse:
     profiles: [cl-lighthouse]
-    image: sigp/lighthouse:${CL_LIGHTHOUSE_VERSION:-${LIGHTHOUSE_VERSION:-v8.3.3}}
+    image: sigp/lighthouse:${CL_LIGHTHOUSE_VERSION:-${LIGHTHOUSE_VERSION:-v8.4.0-rc.1}}
     depends_on:
       jwt-init:
         condition: service_completed_successfully
@@ -90,7 +90,7 @@ services:
 
   cl-teku:
     profiles: [cl-teku]
-    image: consensys/teku:${CL_TEKU_VERSION:-${VC_VERSION:-26.10.3}}
+    image: consensys/teku:${CL_TEKU_VERSION:-${VC_VERSION:-26.11.1}}
     depends_on:
       jwt-init:
         condition: service_completed_successfully
@@ -127,7 +127,7 @@ services:
 
   cl-lodestar:
     profiles: [cl-lodestar]
-    image: chainsafe/lodestar:${CL_LODESTAR_VERSION:-${VC_VERSION:-v1.51.0}}
+    image: chainsafe/lodestar:${CL_LODESTAR_VERSION:-${VC_VERSION:-v2.0.0}}
     depends_on:
       jwt-init:
         condition: service_completed_successfully
@@ -165,7 +165,7 @@ services:
 
   cl-prysm:
     profiles: [cl-prysm]
-    image: prysmaticlabs/prysm-beacon-chain:${CL_PRYSM_VERSION:-v7.3.1}
+    image: prysmaticlabs/prysm-beacon-chain:${CL_PRYSM_VERSION:-v7.4.0}
     depends_on:
       jwt-init:
         condition: service_completed_successfully
