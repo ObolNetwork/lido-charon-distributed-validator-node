@@ -165,7 +165,7 @@ services:
 
   cl-prysm:
     profiles: [cl-prysm]
-    image: prysmaticlabs/prysm-beacon-chain:${CL_PRYSM_VERSION:-v7.3.3}
+    image: prysmaticlabs/prysm-beacon-chain:${CL_PRYSM_VERSION:-v7.4.0}
     depends_on:
       jwt-init:
         condition: service_completed_successfully
