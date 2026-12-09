@@ -8,8 +8,10 @@ services:
     image: prom/prometheus:${PROMETHEUS_VERSION:-v3.16.0}
     user: ":"
     networks: [dvnode, monitoring]
-    # The token is a secret file, not an environment variable, so inspecting the container does not reveal it.
-    secrets: [prom_remote_write_token]
+    # The token is a file, not an environment variable, so inspecting the container does not reveal it.
+    configs:
+      - source: prom_remote_write_token
+        target: /run/prom_remote_write_token
     environment:
       SERVICE_OWNER: ${SERVICE_OWNER:-}
       ALERT_DISCORD_IDS: "${ALERT_DISCORD_IDS:-}"
@@ -23,7 +25,7 @@ services:
 
   grafana:
     profiles: [monitoring-visualization]
-    image: grafana/grafana:${GRAFANA_VERSION:-13.3.1}
+    image: grafana/grafana:${GRAFANA_VERSION:-13.3.3}
     ports:
       - ${MONITORING_IP_GRAFANA:-127.0.0.1}:${MONITORING_PORT_GRAFANA:-3000}:3000
     networks: [monitoring]
@@ -39,7 +41,7 @@ services:
 
   loki:
     profiles: [monitoring-log-aggregator]
-    image: grafana/loki:${LOKI_VERSION:-3.7.10}
+    image: grafana/loki:${LOKI_VERSION:-3.7.11}
     user: ":"
     networks: [dvnode, monitoring]
     command: -config.file=/etc/loki/loki.yml
@@ -107,9 +109,12 @@ networks:
   docker-api:
     internal: true
 
-secrets:
+configs:
+  # A config with content, unlike a secret from an environment variable, still works when PROM_REMOTE_WRITE_TOKEN
+  # is unset (older .env files comment it out): Prometheus then exits on its own and nothing else is held back.
+  # The prefix keeps the content non-empty: Compose treats empty content as a file config on the project directory.
   prom_remote_write_token:
-    environment: PROM_REMOTE_WRITE_TOKEN
+    content: "token=${PROM_REMOTE_WRITE_TOKEN:-}"
 
 volumes:
   alloy-data:
