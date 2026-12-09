@@ -82,6 +82,9 @@ git stash apply
 docker compose up -d
 ```
 
+> [!NOTE]
+> Charon v2.0.0-rc3 and earlier (LCDVN v0.4.0-rc3 and v0.4.0-rc4) wrote `.charon/vc-config/proposer-config.json` in a format that later charon versions cannot read. On start, the `proposer-config-migrate` service renames such a file to `proposer-config.json.legacy-<time>`, and charon then writes a new one from the cluster lock and `.env`. Its builders come from `CHARON_PROPOSER_CONFIG_BUILDER_URLS`, or `MEV_RELAYS` when that is empty, and must be the same on every node in the cluster. The `docker compose down` above is needed for this: without it, a charon that already runs is not restarted.
+
 # Security
 
 - **Grafana is only published on `127.0.0.1`.** To view it from another machine, use an SSH tunnel: `ssh -L 3000:127.0.0.1:3000 <user>@<node>`, then open `http://localhost:3000`. Anonymous visitors get read-only access, and password logins are disabled because dashboards and datasources are provisioned from this repo.
