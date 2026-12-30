@@ -46,7 +46,7 @@ services:
 
   cl-lighthouse:
     profiles: [cl-lighthouse]
-    image: sigp/lighthouse:${CL_LIGHTHOUSE_VERSION:-${LIGHTHOUSE_VERSION:-v8.4.0-rc.1}}
+    image: sigp/lighthouse:${CL_LIGHTHOUSE_VERSION:-${LIGHTHOUSE_VERSION:-v9.0.0}}
     restart: unless-stopped
     labels:
       - "alloy-monitored=${CL_LIGHTHOUSE_ALLOY_MONITORED:-true}"
@@ -84,7 +84,7 @@ services:
 
   cl-teku:
     profiles: [cl-teku]
-    image: consensys/teku:${CL_TEKU_VERSION:-${VC_VERSION:-26.11.1}}
+    image: consensys/teku:${CL_TEKU_VERSION:-${VC_VERSION:-26.12.1}}
     # The image defaults to uid 1000; root matches the execution clients, which own the Engine API secret.
     user: root
     restart: unless-stopped
@@ -120,7 +120,7 @@ services:
 
   cl-lodestar:
     profiles: [cl-lodestar]
-    image: chainsafe/lodestar:${CL_LODESTAR_VERSION:-${VC_VERSION:-v2.0.0}}
+    image: chainsafe/lodestar:${CL_LODESTAR_VERSION:-${VC_VERSION:-v2.1.1}}
     restart: unless-stopped
     labels:
       - "alloy-monitored=${CL_LODESTAR_ALLOY_MONITORED:-true}"
@@ -155,7 +155,7 @@ services:
 
   cl-prysm:
     profiles: [cl-prysm]
-    image: prysmaticlabs/prysm-beacon-chain:${CL_PRYSM_VERSION:-v7.4.0}
+    image: prysmaticlabs/prysm-beacon-chain:${CL_PRYSM_VERSION:-v7.5.0}
     restart: unless-stopped
     labels:
       - "alloy-monitored=${CL_PRYSM_ALLOY_MONITORED:-true}"
